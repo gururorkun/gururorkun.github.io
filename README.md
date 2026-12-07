@@ -48,8 +48,9 @@ FOSSOR, iPhone için tek oyunculu bir madencilik oyunudur. Yeni katlar aç, cevh
 
 ### Borç Takip
 
-Borç ve taksit planları, yaklaşan ödemeler, gelir kayıtları, kredi kartı harcamaları ve 12 aylık nakit akışını düzenlemek için geliştirilen iOS uygulaması. Ürün tanıtımı Türkçe/İngilizce olarak hazırlanmıştır. App Store yayını henüz doğrulanmadığı için **Yakında** bilgisi korunur.
+Borç ve taksit planları, yaklaşan ödemeler, gelir kayıtları, kredi kartı harcamaları ve 12 aylık nakit akışını düzenlemek için geliştirilen iOS uygulaması. Ürün tanıtımı Türkçe/İngilizce olarak hazırlanmıştır. **App Store'da yayındadır.**
 
+- **[App Store — şimdi indir](https://apps.apple.com/app/id6830702159)**
 - **[Tanıtım ve özellikler](https://gururorkun.github.io/borc-takip/)**
 - **[Borç Takip site bilgileri](borc-takip/README.md)**
 - **[Destek](https://gururorkun.github.io/borc-takip/support.html)**
