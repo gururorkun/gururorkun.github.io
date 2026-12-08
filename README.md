@@ -28,7 +28,7 @@ iPhone için kartlarla satranç: üç zorluk seviyesinde bilgisayara karşı çe
 
 ### VELORA
 
-VELORA, iPhone için tek oyunculu uzay strateji oyunudur. Gezegen ve kaynak yönetimi, teknoloji araştırmaları, galaksi keşfi, filo görevleri ve yeni koloniler üzerine kuruludur. Ana oyun çevrimdışı oynanabilir; ödüllü reklamlar ve uygulama içi satın alımlar isteğe bağlıdır. **App Store'da yayınlanmıştır.**
+VELORA, iPhone için tek oyunculu uzay strateji oyunudur. Gezegen ve kaynak yönetimi, teknoloji araştırmaları, galaksi keşfi, filo görevleri, koloniler arası lojistik ve korsan işgallerine karşı savunma/geri alma üzerine kuruludur. Ana oyun çevrimdışı oynanabilir; ödüllü reklamlar ve uygulama içi satın alımlar isteğe bağlıdır. **App Store'da yayınlanmıştır.**
 
 - **[App Store — şimdi indir](https://apps.apple.com/app/id6834114782)**
 - **[Uygulama sayfası](https://gururorkun.github.io/velora/)**
@@ -38,7 +38,7 @@ VELORA, iPhone için tek oyunculu uzay strateji oyunudur. Gezegen ve kaynak yön
 
 ### FOSSOR
 
-FOSSOR, iPhone için tek oyunculu bir madencilik oyunudur. Yeni katlar aç, cevher üret, asansör ve kamyonla taşı, depoda sat. Üretim zincirini yükseltmeler ve operatörlerle geliştir. Site Türkçe/İngilizce tanıtım, destek ve gizlilik sayfaları içerir. FOSSOR App Store'da yayındadır; resmi bağlantı `fossor/app-store.js` üzerinden tüm indirme düğmelerinde etkinleştirilmiştir.
+FOSSOR, iPhone için tek oyunculu bir madencilik oyunudur. Yeni katlar aç, cevher üret, asansör ve kamyonla taşı, depoda sat. Üretim zincirini otomatikleştir; beş maden bölgesinde ilerle, araştırma, uzman yöneticiler, rafineri, ticaret, görev ve prestij sistemlerini kullan. Site Türkçe/İngilizce tanıtım, destek ve gizlilik sayfaları içerir. FOSSOR App Store'da yayındadır; resmi bağlantı `fossor/app-store.js` üzerinden tüm indirme düğmelerinde etkinleştirilmiştir.
 
 - **[Oyun tanıtımı](https://gururorkun.github.io/fossor/)**
 - **[App Store — şimdi indir](https://apps.apple.com/us/app/fossor/id6834523577)**

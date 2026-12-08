@@ -25,7 +25,7 @@ Uygulama **App Store'da yayındadır**. Yayın 7 Aralık 2026 tarihinde mağaza 
 
 - [App Store — şimdi indir](https://apps.apple.com/app/id6830702159)
 
-Uygulama banka hesabına bağlanmaz ve gerçek para transferi yapmaz. iCloud eşitleme/paylaşım yalnızca ayrıca hazırlanıp etkinleştirilen sürümlerde mümkündür; tanıtım sayfası bunu canlı bir özellik gibi sunmaz.
+Uygulama banka hesabına bağlanmaz ve gerçek para transferi yapmaz. Mevcut tanıtım cihazdaki yerel kayıt tutma kapsamındadır; ortak finansal çalışma alanı yayınlanmış bir özellik olarak doğrulanmamıştır. Excel dışa aktarımı geri yüklenebilir yedek değildir.
 
 ## Tasarım ve bakım
 

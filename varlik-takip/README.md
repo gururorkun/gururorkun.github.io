@@ -27,7 +27,7 @@ QR kodu iPhone kamerasıyla tarayarak da uygulama sayfasına ulaşabilirsiniz:
 - 💰 Para, altın, menkul kıymet ve diğer varlık türleri
 - 🏦 Banka / aracı kurum bilgileri
 - 📱 Dijital platform ve fiziksel saklama yeri takibi
-- 📊 Toplam varlık görünümü
+- 📊 Referans fiyatı bulunan TL, döviz ve altın kayıtlarının tahmini TL toplamı (menkul kıymetler, diğer varlık türleri ve fiyatı bulunmayan kayıtlar hariç)
 - 📈 Varlık analizi
 - 🕒 İşlem tarihçesi
 - 🔎 Filtreleme ve arama
@@ -58,4 +58,4 @@ Uygulama banka hesabına bağlanmaz; yatırım tavsiyesi, anlık işlem fiyatı,
 
 ## Gerçek ekran önizlemeleri
 
-Geliştirme arayüzünün Türkçe ve İngilizce gerçek ekran görüntüleri [tanıtım sayfasında](https://gururorkun.github.io/varlik-takip/#screenshots) yer alır. Görseller yalnız anonim örnek verilerle, mevcut imzalı uygulamanın izole simülatör kopyasından alınmıştır. 1.2 henüz App Store’da yayımlanmamıştır; ekranlar geliştirme önizlemesidir.
+1.2 sürümü için hazırlanan Türkçe ve İngilizce geliştirme ekran görüntüleri [tanıtım sayfasında](https://gururorkun.github.io/varlik-takip/#screenshots) arşiv niteliğinde yer alır. Görseller anonim örnek verileri kullanır; güncel mağaza sürümü 1.3.1 ile arayüz farklılıkları olabilir.

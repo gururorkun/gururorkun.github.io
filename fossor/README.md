@@ -42,7 +42,4 @@ homepage are enabled by `fossor/app-store.js`. iOS Smart App Banner metadata
 is included statically in each FOSSOR page; the short URL redirects to the
 public Apple listing and has a visible fallback link.
 
-The app uses Unity LevelPlay for optional rewarded advertising and StoreKit 2
-for Apple in-app purchases. Google Mobile Ads and Google UMP are not linked
-in the current v0.18.3 build. Availability of ads remains subject to
-privacy choices, regional requirements, provider fill and remote configuration.
+The game uses StoreKit 2 for Apple in-app purchases. Depending on the installed version and remote configuration, optional rewarded ads may use Unity LevelPlay or Google AdMob with applicable consent handling. Availability remains subject to privacy choices, regional requirements, provider fill and configuration. The public 1.0.2 release and its source notes cover mine expansion, timed global research, regional technology, specialists, refinery and trade investments, missions and prestige; see the product page for details.

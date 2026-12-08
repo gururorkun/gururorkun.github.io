@@ -27,3 +27,7 @@ Before publication: check both languages, navigation and reload persistence; 390
 ## GOU brand system
 
 Use the geometric GOU emblem at small sizes (favicon, navigation and Apple touch icon); use the full GOU typographic wordmark beside the emblem at larger sizes. Do not compress three letters into the square favicon or append a decorative dot. The emblem is shared by the website, while product-specific favicons remain separate. Palette: deep navy #172b3c, off-white #f7fafc and integrated mint accent #71dac5.
+
+## Product claim regression checks
+
+Before changing descriptions, review `CONTENT-AUDIT.md`, the active app's navigation/feature gates and the published App Store release notes. After edits, run `node scripts/verify-site.cjs` in the website checkout. It checks page structure, links, localized attribute pairs, the shared brand and known disabled-feature regressions. It supplements, not replaces, actual mobile/desktop rendering and released-device QA.
