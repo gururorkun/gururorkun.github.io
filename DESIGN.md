@@ -31,3 +31,9 @@ Use the geometric GOU emblem at small sizes (favicon, navigation and Apple touch
 ## Product claim regression checks
 
 Before changing descriptions, review `CONTENT-AUDIT.md`, the active app's navigation/feature gates and the published App Store release notes. After edits, run `node scripts/verify-site.cjs` in the website checkout. It checks page structure, links, localized attribute pairs, the shared brand and known disabled-feature regressions. It supplements, not replaces, actual mobile/desktop rendering and released-device QA.
+
+## Product and document layout
+
+- `assets/product.css` is loaded after existing app styles on product, support and privacy pages; the approved homepage and its `assets/home.css` are independent. Prefer the neutral GOU palette for navigation, content, cards and documents; original app icons and product artwork remain distinct.
+- Use the same compact header, explicit app identity, one primary download action and a short section navigation on each product page. Keep contextual links only where they help, such as the real-screenshot listing or workspace help. Do not duplicate support and privacy actions in every section or footer.
+- Use readable support and policy pages with app identity, optional contents links, visible focus and existing deep links preserved. Do not rewrite legal statements during a visual refresh. Clearly mark illustrations and historical screenshots as such.
