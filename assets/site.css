@@ -87,3 +87,51 @@
  .home #apps .app-card .app-badge{font-size:11px;padding:7px 10px}
  .home #apps .app-card .card-actions .button{width:100%}
 }
+
+/* Portfolio identity and shared accessible navigation. */
+.home{--bg:#f7f8fa;--surface:#fff;--ink:#172b3c;--muted:#536371;--line:#dce3e9;--accent:#214e61;--soft:#eaf1f3}
+.nav{min-height:88px;gap:24px}
+.nav .brand{flex-shrink:0;gap:12px}
+.nav .monogram{width:48px;height:48px;border-radius:12px;padding:0;background:none;flex:none}
+.nav nav{gap:12px;align-items:center}
+.nav nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;border-radius:9px;line-height:1.35}
+.nav nav a[aria-current=page]{background:var(--soft);color:var(--accent);font-weight:700}
+.language button{min-height:44px}
+.skip{color:#172b3c}
+.button,.card-links a,.directory-links a{min-height:44px}
+.card-links a{display:inline-flex;align-items:center}
+.hero>*,.grid>*,.split>*,.feature-grid>*{min-width:0}
+.hero h1{overflow-wrap:break-word}
+.home .hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:48px;padding:72px 0}
+.home h1{font-size:clamp(38px,5vw,64px);letter-spacing:-.045em;max-width:750px}
+.home .eyebrow{letter-spacing:.12em}
+.home-hero-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:280px;padding:28px;border-radius:28px;background:var(--soft);border:1px solid var(--line);text-align:center;font-weight:700}
+.home-hero-mark img{box-shadow:0 12px 28px #172b3c20;border-radius:24px}
+.home-hero-mark small{font-size:13px;font-weight:500;color:var(--muted)}
+.home .section-heading h2,.home .section-heading p{margin:0}
+.home .section-heading{align-items:center}
+.home #apps .grid{gap:20px}
+.home #apps .app-card{padding:28px;box-shadow:0 3px 12px #172b3c08}
+.home #apps .app-card h3 a{text-decoration:none}
+.home #apps .app-card h3 a:hover{text-decoration:underline}
+.home #apps .app-card .card-links{border-top:1px solid var(--line);padding-top:10px;gap:20px}
+.home #apps .app-card .app-badge{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.home .support-directory{list-style:none;padding:0;margin:0;border:1px solid var(--line);border-radius:20px;background:var(--surface)}
+.support-directory li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px}
+.support-directory li+li{border-top:1px solid var(--line)}
+.directory-app{display:flex;align-items:center;gap:12px;min-width:0;font-weight:700}
+.directory-app img{flex:none;border-radius:10px}
+.directory-app a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.directory-app a:hover{text-decoration:underline}
+.directory-links{display:flex;gap:16px;flex-wrap:wrap}
+.directory-links a{display:inline-flex;align-items:center;color:var(--accent);font-size:14px;font-weight:600}
+.home .contact>a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:650}
+.document-page .paper,.document-page.paper{width:min(840px,calc(100% - 64px));padding:40px 48px;margin:40px auto 64px;border:1px solid var(--line);border-radius:24px;background:var(--surface)}
+.document-page .paper h1,.document-page.paper h1{font-size:clamp(32px,4.2vw,48px);line-height:1.16;overflow-wrap:break-word}
+.paper p,.paper li{overflow-wrap:anywhere}
+.document-page .paper h2,.document-page.paper h2{letter-spacing:-.025em;line-height:1.35}
+.footer a{display:inline-flex;min-height:44px;align-items:center}
+@media(max-width:1000px){.nav{gap:12px}.nav nav{gap:2px}.nav nav a{padding-inline:8px}}
+@media(max-width:800px){.nav{padding:14px 0;min-height:0}.nav nav{gap:4px;justify-content:flex-start}.home .hero{grid-template-columns:1fr;gap:26px;padding:44px 0}.home-hero-mark{display:none}.home .section-heading p{margin-top:10px}.document-page .paper,.document-page.paper{width:calc(100% - 32px);padding:28px 24px;margin:24px auto 40px}.home #apps .app-card{padding:24px}}
+@media(max-width:420px){.wrap{width:calc(100% - 32px)}.nav .brand{gap:8px;font-size:13px}.nav .monogram{width:40px;height:40px}.nav nav a{font-size:13px;padding-inline:8px}.language{padding:2px}.home .actions .button{flex:1 1 100%}.home #apps .app-card{padding:20px}.support-directory li{align-items:flex-start;flex-direction:column;gap:4px;padding:12px 16px}.directory-links{gap:18px}.document-page .paper,.document-page.paper{padding:22px 18px}.hero h1{font-size:clamp(34px,10vw,46px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

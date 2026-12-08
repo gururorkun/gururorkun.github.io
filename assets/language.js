@@ -17,9 +17,21 @@
     document.querySelectorAll('[data-tr-alt][data-en-alt]').forEach(el => el.setAttribute('alt', el.dataset[next + 'Alt']));
     document.querySelectorAll('[data-content-lang]').forEach(el => { el.hidden = el.dataset.contentLang !== next; });
     document.querySelectorAll('[data-language]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.language === next)));
+    // Preserve language through internal navigation, even when storage is unavailable.
+    document.querySelectorAll('a[href]').forEach(link => {
+      const href = link.getAttribute('href');
+      if (!href || href.startsWith('#')) return;
+      try {
+        const url = new URL(href, location.href);
+        if (url.origin !== location.origin || !/^(https?:)$/.test(url.protocol)) return;
+        if (!url.pathname.endsWith('/') && !url.pathname.endsWith('.html')) return;
+        url.searchParams.set('lang', next);
+        link.setAttribute('href', url.pathname + url.search + url.hash);
+      } catch (_) {}
+    });
     if (persist || requested) { try { localStorage.setItem(key, next); } catch (_) {} }
-    // Keep explicit language links and legacy English anchors consistent with the selection.
-    if (persist && (requested || location.hash === '#english')) {
+    // Keep shared URLs explicit after a language choice, including legacy English anchors.
+    if (persist) {
       const url = new URL(location.href); url.searchParams.set('lang', next);
       if (url.hash === '#english') url.hash = '';
       history.replaceState(null, '', url);

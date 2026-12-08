@@ -12,3 +12,9 @@ Use the homepage, `varlik-takip/` and `chess-cards/` as the reference implementa
 - Keep the developer email, canonical URL, favicon and Apple touch icon accurate. All apps share root `app-ads.txt` for the same AdMob publisher; never duplicate publisher lines per app.
 
 Before publication: check both languages, navigation and reload persistence; 390px and desktop layouts; every local link/image; legacy English links; and root `app-ads.txt`. App Store developer website should point to this domain so AdMob can discover the file.
+
+## Portfolio identity and navigation
+
+- The homepage uses the developer GO mark at `assets/site-icon.svg`, PNG fallback and Apple touch icon; individual product pages retain their own app favicons. The shared header uses the developer mark. New apps must not replace the root icon.
+- Present equal app cards and a dedicated support/privacy directory. Preserve public URLs, use localized labels, and mark active product navigation with `aria-current="page"`.
+- Document pages use the responsive `document-page` and `paper` layout. Preserve policy wording and product accents. Keep both article languages readable if JavaScript is disabled.
