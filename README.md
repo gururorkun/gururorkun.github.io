@@ -17,7 +17,7 @@ Varlık kayıtlarını kişi, kurum ve saklama yerine göre yönetmeye yarayan i
 
 ### ChessCards
 
-iPhone için kartlarla satranç: üç zorluk seviyesinde bilgisayara karşı çevrimdışı oyun, iCloud ile arkadaş daveti, rastgele rakip bulma ve rövanş. Türkçe/İngilizce destek ve gizlilik sayfaları sunulur.
+iPhone için kartlarla satranç: üç zorluk seviyesinde bilgisayara karşı çevrimdışı oyun, iCloud ile özel oyun kodu ve arkadaş daveti, rövanş. Türkçe/İngilizce destek ve gizlilik sayfaları sunulur.
 
 - **[App Store — şimdi indir](https://apps.apple.com/app/id6821103331)**
 - **[Tanıtım ve özellikler](https://gururorkun.github.io/chess-cards/)**

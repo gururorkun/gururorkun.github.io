@@ -14,7 +14,7 @@ App Store uygulama kimliği: `6821103331`.
 
 - Sayı ve özel kartlarla satranç hamleleri.
 - Bilgisayara karşı Kolay, Normal ve Zor zorlukları; çevrimdışı oynanabilir.
-- iCloud ile arkadaş daveti, oyun kodu, rastgele rakip bulma ve rövanş.
+- iCloud ile özel oyun kodu, arkadaş daveti ve rövanş.
 - Türkçe ve İngilizce arayüz; oyun kuralları ve öğretici.
 - Aktif oyun ekranında reklam gösterilmez.
 
