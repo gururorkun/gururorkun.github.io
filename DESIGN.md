@@ -23,3 +23,7 @@ Before publication: check both languages, navigation and reload persistence; 390
 
 - Review the app repository, released version information and public App Store listing before changing product descriptions. Separate release candidates from shipped features; never advertise disabled or unverified cloud collaboration as available.
 - Each landing page explains the actual core workflow, major feature systems and practical progression, with matched TR/EN text. Keep real screenshots and illustrative artwork clearly distinguished. Preserve support/privacy URLs and policy content.
+
+## GOU brand system
+
+Use the geometric GOU emblem at small sizes (favicon, navigation and Apple touch icon); use the full GOU typographic wordmark beside the emblem at larger sizes. Do not compress three letters into the square favicon or append a decorative dot. The emblem is shared by the website, while product-specific favicons remain separate. Palette: deep navy #172b3c, off-white #f7fafc and integrated mint accent #71dac5.
