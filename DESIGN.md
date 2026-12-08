@@ -2,7 +2,7 @@
 
 Use the homepage, `varlik-takip/` and `chess-cards/` as the reference implementation for future apps. GitHub Pages remains the host; no build step or third-party frontend dependency is required.
 
-- Shared styles: `assets/site.css`. Use its spacing, typography, buttons, app cards, document layout and responsive navigation. Each app may override the accent, soft background and border colors through a body class.
+- Shared styles: `assets/site.css`. Homepage-specific catalogue layout: `assets/home.css`. Use its spacing, typography, buttons, app cards, document layout and responsive navigation. Each app may override the accent, soft background and border colors through a body class.
 - Shared language behavior: `assets/language.js`, loaded in the head. First visit follows the browser language (Turkish for `tr`, English otherwise). Explicit `?lang=tr` / `?lang=en` wins over saved preferences; a choice is saved across pages and visits. Legacy `#english` links remain supported. Storage being blocked must not break the selector.
 - Translate short text using `data-tr` and `data-en`. Translate descriptions and titles too. Long support/privacy articles use `lang` and `data-content-lang` containers. Without JavaScript both article translations remain readable and Turkish short text is the fallback.
 - Every page has the same header, TR/EN selector, skip link, main landmark and footer. Keep a single visible h1 per selected language, visible keyboard focus and at least 44px interactive targets where possible. Respect reduced motion.
@@ -16,7 +16,7 @@ Before publication: check both languages, navigation and reload persistence; 390
 ## Portfolio identity and navigation
 
 - The homepage uses the developer GOU mark at `assets/site-icon.svg`, PNG fallback and Apple touch icon; individual product pages retain their own app favicons. The shared header uses the developer mark. New apps must not replace the root icon.
-- Present equal app cards and a dedicated support/privacy directory. Preserve public URLs, use localized labels, and mark active product navigation with `aria-current="page"`.
+- Present each app once, in the relevant catalogue group. Each card contains exactly one product, App Store, support and privacy link. Do not duplicate support/privacy in a second directory; retain `#support` as a legacy anchor to the app catalogue. Preserve public URLs and localized labels.
 - Document pages use the responsive `document-page` and `paper` layout. Preserve policy wording and product accents. Keep both article languages readable if JavaScript is disabled.
 
 ## Product content standard
@@ -26,7 +26,7 @@ Before publication: check both languages, navigation and reload persistence; 390
 
 ## GOU brand system
 
-Use the geometric GOU emblem at small sizes (favicon, navigation and Apple touch icon); use the full GOU typographic wordmark beside the emblem at larger sizes. Do not compress three letters into the square favicon or append a decorative dot. The emblem is shared by the website, while product-specific favicons remain separate. Palette: deep navy #172b3c, off-white #f7fafc and integrated mint accent #71dac5.
+Use the geometric GOU emblem at small sizes (favicon, navigation and Apple touch icon); show the full GOU typographic wordmark and developer name together in the homepage header. Avoid a second oversized brand panel. Do not compress three letters into the square favicon or append a decorative dot. The emblem is shared by the website, while product-specific favicons remain separate. Palette: deep navy #172b3c, off-white #f7fafc and integrated mint accent #71dac5.
 
 ## Product claim regression checks
 

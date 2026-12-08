@@ -28,10 +28,23 @@ function verify(files,paths){
    }
   }
  }
+ const home=files["index.html"]||"";
+ const cards=[...home.matchAll(/<article class="product-card">([\s\S]*?)<\/article>/g)];
+ const storeIds={"varlik-takip":"6814716446","borc-takip":"6830702159","chess-cards":"6821103331","velora":"6834114782","fossor":"6834523577"};
+ if(cards.length!==slugs.length||home.includes("support-directory")||/<section[^>]*id="support"/.test(home))fail("index.html","duplicate directory or incorrect card count");
+ for(const slug of slugs){
+  const required=[slug+"/",slug+"/support.html",slug+"/privacy.html","https://apps.apple.com/app/id"+storeIds[slug]];
+  const matches=cards.filter(m=>m[1].includes('href="'+slug+'/"'));
+  if(matches.length!==1)fail("index.html","expected one card for "+slug);
+  for(const href of required){
+   if(home.split('href="'+href+'"').length!==2||!matches[0]?.[1].includes('href="'+href+'"'))fail("index.html","expected one link per app action: "+href);
+  }
+ }
+ if(!home.includes('id="support" class="legacy-anchor"'))fail("index.html","legacy support anchor missing");
  const market=["index.html","chess-cards/index.html","chess-cards/support.html","README.md","chess-cards/README.md"];
  for(const p of market)if(files[p]&&/rastgele\s+(?:rakip|eşleşme)|random\s+(?:opponent|match)/i.test(files[p]))fail(p,"disabled ChessCards matchmaking promoted");
  const requirements={
-  "index.html":["gou-wordmark","GOU","site-icon.png","apple-touch-icon.png"],
+  "index.html":["gou-wordmark","GOU","site-icon.png","apple-touch-icon.png","assets/home.css"],
   "chess-cards/index.html":["Kodla arkadaşınla oyna","Play a friend by code","private game","6821103331"],
   "fossor/index.html":["Dağ Madeni","Mountain Mine","Ay Madeni","Moon Mine","tüm madenlerde geçerlidir","completed research applies across mines","Prestij","Prestige"],
   "velora/index.html":["25. seviyeye","level 25","ele geçirilen kolonileri","reclaim occupied colonies"],
