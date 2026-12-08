@@ -1,0 +1,47 @@
+#!/usr/bin/env node
+"use strict";
+// No dependencies, no network calls. Run from any directory with Node.js.
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "..");
+const paths = new Set();
+const files = {};
+function scan(dir = "") { for (const entry of fs.readdirSync(path.join(root,dir),{withFileTypes:true})) { if (entry.name.startsWith(".")) continue; const p = dir ? dir+"/"+entry.name : entry.name; paths.add(p); if(entry.isDirectory())scan(p);else if(p.endsWith(".html")||p==="README.md"||p==="chess-cards/README.md")files[p]=fs.readFileSync(path.join(root,p),"utf8"); } }
+function verify(files,paths){
+ const problems=[],fail=(p,m)=>problems.push(p+": "+m);
+ const slugs=["fossor","velora","varlik-takip","borc-takip","chess-cards"];
+ const pages=["index.html",...slugs.flatMap(s=>["index.html","support.html","privacy.html"].map(p=>s+"/"+p))];
+ const ids={};
+ const get=(s,k)=>s.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"','i'))?.[1];
+ for(const p of pages){let c=files[p];if(!c){fail(p,"missing page");continue;}let a=[...c.matchAll(/(?:^|\s)id="([^"]+)"/g)].map(m=>m[1]);ids[p]=new Set(a);if(a.length!==ids[p].size)fail(p,"duplicate id");}
+ for(const p of pages){
+  const c=files[p];if(!c)continue;
+  if(!/assets\/site-icon\.svg\?v=\d+/.test(c)||!/assets\/site\.css\?v=[^"]+/.test(c)||!/assets\/language\.js/.test(c))fail(p,"shared assets missing");
+  if(!c.includes('id="main"')||!c.includes('href="#main"')||!c.includes('data-language="tr"')||!c.includes('data-language="en"'))fail(p,"main, skip link, or language control missing");
+  for(const tag of c.matchAll(/<[a-z][a-z0-9:-]*\b([^<>]*)>/gi)){
+   let attrs=tag[1];
+   for(const suffix of ["","-aria","-alt"])if((get(attrs,"data-tr"+suffix)!==undefined)!==(get(attrs,"data-en"+suffix)!==undefined))fail(p,"unpaired localization: "+tag[0].slice(0,100));
+   for(const k of ["href","src"]){let v=get(attrs,k);if(!v||/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(v))continue;
+    let [withoutHash,hash]=v.split("#"),clean=withoutHash.split("?")[0],dest=p;
+    if(clean){let dir=p.includes("/")?p.slice(0,p.lastIndexOf("/")+1):"";let pieces=(clean.startsWith("/")?clean.slice(1):dir+clean).split("/"),out=[];for(let x of pieces){if(x==="..")out.pop();else if(x&&x!==".")out.push(x);}dest=out.join("/");if(clean.endsWith("/")||clean===".")dest+=(dest?"/":"")+"index.html";if(!paths.has(dest))fail(p,"missing local resource "+v);}
+    if(hash&&ids[dest]&&!ids[dest].has(hash)&&hash!=="english")fail(p,"missing fragment "+v);
+   }
+  }
+ }
+ const market=["index.html","chess-cards/index.html","chess-cards/support.html","README.md","chess-cards/README.md"];
+ for(const p of market)if(files[p]&&/rastgele\s+(?:rakip|eşleşme)|random\s+(?:opponent|match)/i.test(files[p]))fail(p,"disabled ChessCards matchmaking promoted");
+ const requirements={
+  "index.html":["gou-wordmark","GOU","site-icon.png","apple-touch-icon.png"],
+  "chess-cards/index.html":["Kodla arkadaşınla oyna","Play a friend by code","private game","6821103331"],
+  "fossor/index.html":["Dağ Madeni","Mountain Mine","Ay Madeni","Moon Mine","tüm madenlerde geçerlidir","completed research applies across mines","Prestij","Prestige"],
+  "velora/index.html":["25. seviyeye","level 25","ele geçirilen kolonileri","reclaim occupied colonies"],
+  "varlik-takip/index.html":["Menkul kıymetler, diğer varlıklar","Securities, other assets","önceki kayıtlı kurlar","previously saved rates"],
+  "borc-takip/index.html":["Projeksiyon banka bakiyesi değildir","It is not a bank balance","Excel dışa aktarımı geri yüklenebilir bir yedek değildir","Excel export is not a restorable backup"]
+ };
+ for(const [p,terms] of Object.entries(requirements))for(const term of terms)if(!files[p]?.includes(term))fail(p,"required product statement missing: "+term);
+ for(const p of ["assets/site-icon.svg","assets/site-icon.png","assets/apple-touch-icon.png","app-ads.txt"])if(!paths.has(p))fail(p,"required file missing");
+ return problems;
+}
+scan();
+const errors=verify(files,paths);
+if(errors.length){console.error(errors.join("\n"));process.exitCode=1;}else console.log("PASS: 16 pages, local assets and anchors, bilingual attribute pairs and product claim guards.");
