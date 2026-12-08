@@ -2,7 +2,7 @@
 
 Use the homepage, `varlik-takip/` and `chess-cards/` as the reference implementation for future apps. GitHub Pages remains the host; no build step or third-party frontend dependency is required.
 
-- Shared styles: `assets/site.css`. Homepage-specific catalogue layout: `assets/home.css`. Use its spacing, typography, buttons, app cards, document layout and responsive navigation. Each app may override the accent, soft background and border colors through a body class.
+- Shared styles: `assets/site.css`. Homepage-specific catalogue layout: `assets/home.css`. Use its spacing, typography, buttons, app cards, document layout and responsive navigation. Product and document pages use the common neutral palette defined in `assets/product.css`; product artwork may use app-specific colors.
 - Shared language behavior: `assets/language.js`, loaded in the head. First visit follows the browser language (Turkish for `tr`, English otherwise). Explicit `?lang=tr` / `?lang=en` wins over saved preferences; a choice is saved across pages and visits. Legacy `#english` links remain supported. Storage being blocked must not break the selector.
 - Translate short text using `data-tr` and `data-en`. Translate descriptions and titles too. Long support/privacy articles use `lang` and `data-content-lang` containers. Without JavaScript both article translations remain readable and Turkish short text is the fallback.
 - Every page has the same header, TR/EN selector, skip link, main landmark and footer. Keep a single visible h1 per selected language, visible keyboard focus and at least 44px interactive targets where possible. Respect reduced motion.

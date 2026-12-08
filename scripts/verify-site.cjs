@@ -41,6 +41,21 @@ function verify(files,paths){
   }
  }
  if(!home.includes('id="support" class="legacy-anchor"'))fail("index.html","legacy support anchor missing");
+ // Product layout regressions: shared identity, single primary download, section navigation and active page.
+ for(const slug of slugs){
+  const landing=slug+"/index.html", c=files[landing]||"";
+  if(!c.includes('class="product-identity"')||!c.includes('class="wrap product-jump"')||!c.includes('assets/product.css?'))fail(landing,"product layout missing");
+  const downloads=[...c.matchAll(/<div class="actions product-download">([\s\S]*?)<\/div>/g)];
+  if(downloads.length!==1||!downloads[0]?.[1].includes('href="https://apps.apple.com/app/id'+storeIds[slug]+'"'))fail(landing,"expected one primary download");
+  for(const type of ["index","support","privacy"]){
+   const p=slug+"/"+type+".html",s=files[p]||"",nav=s.match(/<header\b[\s\S]*?<\/header>/)?.[0]||"";
+   if(!nav.includes('class="gou-wordmark"')||!nav.includes('href="'+(type==="index"?"./":type+".html")+'" aria-current="page"'))fail(p,"shared header or active navigation missing");
+   if(!s.includes('assets/product.css?'))fail(p,"shared product stylesheet missing");
+   if(type!=="index"&&!s.includes('class="document-identity"'))fail(p,"document identity missing");
+   if(type==="privacy"&&!s.includes('class="document-toc"'))fail(p,"privacy document contents missing");
+  }
+ }
+ if(home.includes("assets/product.css"))fail("index.html","product stylesheet must not change the approved homepage");
  const market=["index.html","chess-cards/index.html","chess-cards/support.html","README.md","chess-cards/README.md"];
  for(const p of market)if(files[p]&&/rastgele\s+(?:rakip|eşleşme)|random\s+(?:opponent|match)/i.test(files[p]))fail(p,"disabled ChessCards matchmaking promoted");
  const requirements={
