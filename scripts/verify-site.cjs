@@ -6,7 +6,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const paths = new Set();
 const files = {};
-function scan(dir = "") { for (const entry of fs.readdirSync(path.join(root,dir),{withFileTypes:true})) { if (entry.name.startsWith(".")) continue; const p = dir ? dir+"/"+entry.name : entry.name; paths.add(p); if(entry.isDirectory())scan(p);else if(p.endsWith(".html")||p==="README.md"||p==="chess-cards/README.md")files[p]=fs.readFileSync(path.join(root,p),"utf8"); } }
+function scan(dir = "") { for (const entry of fs.readdirSync(path.join(root,dir),{withFileTypes:true})) { if (entry.name.startsWith(".")) continue; const p = dir ? dir+"/"+entry.name : entry.name; paths.add(p); if(entry.isDirectory())scan(p);else if(p.endsWith(".html")||p==="assets/home.css"||p==="assets/product.css"||p==="README.md"||p==="chess-cards/README.md")files[p]=fs.readFileSync(path.join(root,p),"utf8"); } }
 function verify(files,paths){
  const problems=[],fail=(p,m)=>problems.push(p+": "+m);
  const slugs=["fossor","velora","varlik-takip","borc-takip","chess-cards","kids-art","paperarc"];
@@ -29,6 +29,8 @@ function verify(files,paths){
   }
  }
  const home=files["index.html"]||"";
+ const homeCSS=files["assets/home.css"]||"", productCSS=files["assets/product.css"]||"";
+ if(!/\.home \.product-help\{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;column-gap:18px/.test(homeCSS)||! /\.app-page \.product-help-links\{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;column-gap:18px/.test(productCSS))fail("assets","help links must remain compact and grouped");
  const cards=[...home.matchAll(/<article class="product-card">([\s\S]*?)<\/article>/g)];
  const storeIds={"varlik-takip":"6814716446","borc-takip":"6830702159","chess-cards":"6821103331","velora":"6834114782","fossor":"6834523577"};
  if(cards.length!==slugs.length||home.includes("support-directory")||/<section[^>]*id="support"/.test(home))fail("index.html","duplicate directory or incorrect card count");
