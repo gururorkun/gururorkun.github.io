@@ -161,3 +161,5 @@ loopme.com, 2896, RESELLER, 6c8d5f95897a5a3b
 loopme.com, 9621, RESELLER, 6c8d5f95897a5a3b
 odeeo.io, 118848844, RESELLER, 36cfd73091d5c3fc
 opera.com, pub6148735850944, RESELLER, 55a0c5fd61378de3
+playdigo.com, 1965, RESELLER
+undertone.com, 4325, RESELLER
