@@ -36,6 +36,10 @@ function verify(files,paths){
   const required=[slug+"/",slug+"/support.html",slug+"/privacy.html",...(storeIds[slug]?["https://apps.apple.com/app/id"+storeIds[slug]]:[])];
   const matches=cards.filter(m=>m[1].includes('href="'+slug+'/"'));
   if(matches.length!==1)fail("index.html","expected one card for "+slug);
+  const help=matches[0]?.[1].match(/<nav class="product-help"[^>]*>([\s\S]*?)<\/nav>\s*$/)?.[1]||"";
+  const helpLinks=[...help.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)];
+  const helpExpected=[["product-support",slug+"/support.html","Destek","Support"],["product-privacy",slug+"/privacy.html","Gizlilik politikası","Privacy policy"]];
+  if(helpLinks.length!==2||helpExpected.some(([cls,href,tr,en],i)=>{const a=helpLinks[i];return !a||get(a[1],"class")!==cls||get(a[1],"href")!==href||!a[2].includes('data-tr="'+tr+'" data-en="'+en+'"')||!get(a[1],"data-tr-aria")||!get(a[1],"data-en-aria");}))fail("index.html","inconsistent support/privacy footer: "+slug);
   for(const href of required){
    if(home.split('href="'+href+'"').length!==2||!matches[0]?.[1].includes('href="'+href+'"'))fail("index.html","expected one link per app action: "+href);
   }
