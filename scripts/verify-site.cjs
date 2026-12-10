@@ -9,7 +9,7 @@ const files = {};
 function scan(dir = "") { for (const entry of fs.readdirSync(path.join(root,dir),{withFileTypes:true})) { if (entry.name.startsWith(".")) continue; const p = dir ? dir+"/"+entry.name : entry.name; paths.add(p); if(entry.isDirectory())scan(p);else if(p.endsWith(".html")||p==="README.md"||p==="chess-cards/README.md")files[p]=fs.readFileSync(path.join(root,p),"utf8"); } }
 function verify(files,paths){
  const problems=[],fail=(p,m)=>problems.push(p+": "+m);
- const slugs=["fossor","velora","varlik-takip","borc-takip","chess-cards"];
+ const slugs=["fossor","velora","varlik-takip","borc-takip","chess-cards","kids-art"];
  const pages=["index.html",...slugs.flatMap(s=>["index.html","support.html","privacy.html"].map(p=>s+"/"+p))];
  const ids={};
  const get=(s,k)=>s.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"','i'))?.[1];
@@ -33,7 +33,7 @@ function verify(files,paths){
  const storeIds={"varlik-takip":"6814716446","borc-takip":"6830702159","chess-cards":"6821103331","velora":"6834114782","fossor":"6834523577"};
  if(cards.length!==slugs.length||home.includes("support-directory")||/<section[^>]*id="support"/.test(home))fail("index.html","duplicate directory or incorrect card count");
  for(const slug of slugs){
-  const required=[slug+"/",slug+"/support.html",slug+"/privacy.html","https://apps.apple.com/app/id"+storeIds[slug]];
+  const required=[slug+"/",slug+"/support.html",slug+"/privacy.html",...(storeIds[slug]?["https://apps.apple.com/app/id"+storeIds[slug]]:[])];
   const matches=cards.filter(m=>m[1].includes('href="'+slug+'/"'));
   if(matches.length!==1)fail("index.html","expected one card for "+slug);
   for(const href of required){
@@ -46,7 +46,7 @@ function verify(files,paths){
   const landing=slug+"/index.html", c=files[landing]||"";
   if(!c.includes('class="product-identity"')||!c.includes('class="wrap product-jump"')||!c.includes('assets/product.css?'))fail(landing,"product layout missing");
   const downloads=[...c.matchAll(/<div class="actions product-download">([\s\S]*?)<\/div>/g)];
-  if(downloads.length!==1||!downloads[0]?.[1].includes('href="https://apps.apple.com/app/id'+storeIds[slug]+'"'))fail(landing,"expected one primary download");
+  if(storeIds[slug]){if(downloads.length!==1||!downloads[0]?.[1].includes('href="https://apps.apple.com/app/id'+storeIds[slug]+'"'))fail(landing,"expected one primary download");}else if(downloads.length||c.includes("https://apps.apple.com/"))fail(landing,"unverified download link");
   for(const type of ["index","support","privacy"]){
    const p=slug+"/"+type+".html",s=files[p]||"",nav=s.match(/<header\b[\s\S]*?<\/header>/)?.[0]||"";
    if(!nav.includes('class="gou-wordmark"')||!nav.includes('href="'+(type==="index"?"./":type+".html")+'" aria-current="page"'))fail(p,"shared header or active navigation missing");
@@ -72,4 +72,4 @@ function verify(files,paths){
 }
 scan();
 const errors=verify(files,paths);
-if(errors.length){console.error(errors.join("\n"));process.exitCode=1;}else console.log("PASS: 16 pages, local assets and anchors, bilingual attribute pairs and product claim guards.");
+if(errors.length){console.error(errors.join("\n"));process.exitCode=1;}else console.log("PASS: 19 pages, local assets and anchors, bilingual attribute pairs and product claim guards.");

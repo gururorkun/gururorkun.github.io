@@ -55,6 +55,14 @@ Borç ve taksit planları, yaklaşan ödemeler, gelir kayıtları, kredi kartı 
 - **[Borç Takip site bilgileri](borc-takip/README.md)**
 - **[Destek](https://gururorkun.github.io/borc-takip/support.html)**
 - **[Gizlilik Politikası](https://gururorkun.github.io/borc-takip/privacy.html)**
+### Kids Art
+
+Çocuklar için reklamsız çizim, boyama ve öğrenme uygulaması (iPhone/iPad).
+
+- **[Tanıtım](https://gururorkun.github.io/kids-art/)**
+- **[Destek](https://gururorkun.github.io/kids-art/support.html)**
+- **[Gizlilik Politikası](https://gururorkun.github.io/kids-art/privacy.html)**
+
 ## 🌐 Public web yapısı
 
 Bu repository'nin amacı uygulamalar için ortak, merkezi bir web adresi sağlamaktır:
@@ -62,6 +70,7 @@ Bu repository'nin amacı uygulamalar için ortak, merkezi bir web adresi sağlam
 ```text
 /                         # Developer homepage (TR/EN)
 assets/                   # Shared design and language behavior
+kids-art/                 # Kids Art overview, support and privacy
 app-ads.txt               # Shared AdMob publisher authorization
 varlik-takip/             # App, support and privacy pages
 chess-cards/              # App, support and privacy pages
