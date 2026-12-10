@@ -30,7 +30,7 @@ function verify(files,paths){
  }
  const home=files["index.html"]||"";
  const homeCSS=files["assets/home.css"]||"", productCSS=files["assets/product.css"]||"";
- if(!/\.home \.product-help\{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;column-gap:18px/.test(homeCSS)||! /\.app-page \.product-help-links\{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;column-gap:18px/.test(productCSS))fail("assets","help links must remain compact and grouped");
+ if(!/\.home \.product-help\{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;column-gap:18px/.test(homeCSS)||! /\.product-footer-links\{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;column-gap:18px/.test(productCSS))fail("assets","help links must remain compact and grouped");
  const cards=[...home.matchAll(/<article class="product-card">([\s\S]*?)<\/article>/g)];
  const storeIds={"varlik-takip":"6814716446","borc-takip":"6830702159","chess-cards":"6821103331","velora":"6834114782","fossor":"6834523577"};
  if(cards.length!==slugs.length||home.includes("support-directory")||/<section[^>]*id="support"/.test(home))fail("index.html","duplicate directory or incorrect card count");
@@ -51,18 +51,15 @@ function verify(files,paths){
  for(const slug of slugs){
   const landing=slug+"/index.html", c=files[landing]||"";
   if(!c.includes('class="product-identity"')||!c.includes('class="wrap product-jump"')||!c.includes('assets/product.css?'))fail(landing,"product layout missing");
-  const main=c.match(/<main\b[\s\S]*?<\/main>/)?.[0]||"";
-  const help=main.match(/<section class="wrap section product-help-section" id="help">([\s\S]*?)<\/section>\s*<\/main>/)?.[1]||"";
-  const helpLinks=[...help.matchAll(/<a class="product-help-link" href="([^"]+)">/g)].map(m=>m[1]);
-  const mainLinks=[...main.matchAll(/href="(support\.html|privacy\.html)"/g)].map(m=>m[1]);
-  if(helpLinks.join(",")!=="support.html,privacy.html"||mainLinks.join(",")!==helpLinks.join(",")||[...c.matchAll(/href="#help"/g)].length!==1||!help.includes('data-tr="Destek" data-en="Support"')||!help.includes('data-tr="Gizlilik politikası" data-en="Privacy policy"'))fail(landing,"inconsistent landing support/privacy section");
-  if(!c.includes('<footer class="wrap product-footer"><p>© 2026 Gurur Orkun Ürensel</p><a href="mailto:g.o.urensel@hotmail.com">'))fail(landing,"inconsistent landing footer");
+  if([...c.matchAll(/href="#help"/g)].length!==1||c.includes("product-help-section"))fail(landing,"landing help navigation must target the shared footer");
   const downloads=[...c.matchAll(/<div class="actions product-download">([\s\S]*?)<\/div>/g)];
   if(storeIds[slug]){if(downloads.length!==1||!downloads[0]?.[1].includes('href="https://apps.apple.com/app/id'+storeIds[slug]+'"'))fail(landing,"expected one primary download");}else if(downloads.length||c.includes("https://apps.apple.com/"))fail(landing,"unverified download link");
   for(const type of ["index","support","privacy"]){
    const p=slug+"/"+type+".html",s=files[p]||"",nav=s.match(/<header\b[\s\S]*?<\/header>/)?.[0]||"";
    if(!nav.includes('class="gou-wordmark"')||!nav.includes('href="'+(type==="index"?"./":type+".html")+'" aria-current="page"'))fail(p,"shared header or active navigation missing");
    if(!s.includes('assets/product.css?'))fail(p,"shared product stylesheet missing");
+   if(s.match(/<footer\b[\s\S]*?<\/footer>/)?.[0]!=="<footer class=\"wrap product-footer\" id=\"help\"><nav class=\"product-footer-links\" aria-label=\"Yardım ve iletişim\" data-tr-aria=\"Yardım ve iletişim\" data-en-aria=\"Help and contact\"><a href=\"support.html\"><span data-tr=\"Destek\" data-en=\"Support\">Destek</span></a><a href=\"privacy.html\"><span data-tr=\"Gizlilik politikası\" data-en=\"Privacy policy\">Gizlilik politikası</span></a><a href=\"mailto:g.o.urensel@hotmail.com\"><span data-tr=\"İletişim\" data-en=\"Contact\">İletişim</span></a></nav><p>© 2026 Gurur Orkun Ürensel</p></footer>")fail(p,"shared footer differs");
+   if(type!=="index"&&!/<main id="main" class="document-page">\s*<article class="paper">/.test(s))fail(p,"shared document layout differs");
    if(type!=="index"&&!s.includes('class="document-identity"'))fail(p,"document identity missing");
    if(type==="privacy"&&!s.includes('class="document-toc"'))fail(p,"privacy document contents missing");
   }
