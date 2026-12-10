@@ -49,6 +49,12 @@ function verify(files,paths){
  for(const slug of slugs){
   const landing=slug+"/index.html", c=files[landing]||"";
   if(!c.includes('class="product-identity"')||!c.includes('class="wrap product-jump"')||!c.includes('assets/product.css?'))fail(landing,"product layout missing");
+  const main=c.match(/<main\b[\s\S]*?<\/main>/)?.[0]||"";
+  const help=main.match(/<section class="wrap section product-help-section" id="help">([\s\S]*?)<\/section>\s*<\/main>/)?.[1]||"";
+  const helpLinks=[...help.matchAll(/<a class="product-help-link" href="([^"]+)">/g)].map(m=>m[1]);
+  const mainLinks=[...main.matchAll(/href="(support\.html|privacy\.html)"/g)].map(m=>m[1]);
+  if(helpLinks.join(",")!=="support.html,privacy.html"||mainLinks.join(",")!==helpLinks.join(",")||[...c.matchAll(/href="#help"/g)].length!==1||!help.includes('data-tr="Destek" data-en="Support"')||!help.includes('data-tr="Gizlilik politikası" data-en="Privacy policy"'))fail(landing,"inconsistent landing support/privacy section");
+  if(!c.includes('<footer class="wrap product-footer"><p>© 2026 Gurur Orkun Ürensel</p><a href="mailto:g.o.urensel@hotmail.com">'))fail(landing,"inconsistent landing footer");
   const downloads=[...c.matchAll(/<div class="actions product-download">([\s\S]*?)<\/div>/g)];
   if(storeIds[slug]){if(downloads.length!==1||!downloads[0]?.[1].includes('href="https://apps.apple.com/app/id'+storeIds[slug]+'"'))fail(landing,"expected one primary download");}else if(downloads.length||c.includes("https://apps.apple.com/"))fail(landing,"unverified download link");
   for(const type of ["index","support","privacy"]){

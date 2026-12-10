@@ -186,3 +186,19 @@
 .app-document .document-toc a:hover{text-decoration:underline}
 .app-document .paper h2{scroll-margin-top:20px}
 @media(max-width:540px){.app-document .document-toc ul{grid-template-columns:1fr}}
+
+/* Shared landing-page help and privacy: identical placement, emphasis and touch targets. */
+.app-page .product-help-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px}
+.app-page .product-help-copy{min-width:0}
+.app-page .product-help-copy p{font-size:15px;line-height:1.6;color:var(--muted);margin:8px 0 0}
+.app-page .product-help-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;min-width:0}
+.app-page .product-help-link{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--accent);font-size:14px;font-weight:650;line-height:1.4;text-decoration:none}
+.app-page .product-help-link span:first-child{min-width:0;overflow-wrap:anywhere}
+.app-page .product-help-link span[aria-hidden]{flex:none}
+.app-page .product-help-link:hover{background:var(--soft);text-decoration:underline}
+.app-page .product-explore{margin-top:24px}
+.app-page .product-explore .button{min-height:48px;padding:11px 18px;border-radius:10px;font-size:15px;font-weight:650;line-height:1.4;text-align:center;max-width:100%}
+@media(max-width:900px){.app-page .product-help-section{grid-template-columns:1fr;gap:14px}}
+@media(max-width:740px){.app-page .product-explore{margin-top:18px}}
+@media(max-width:420px){.app-page .product-help-link{padding:10px;gap:5px}}
+@media(max-width:340px){.app-page .product-explore .button{width:100%}}
