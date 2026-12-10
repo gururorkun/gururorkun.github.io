@@ -9,7 +9,7 @@ const files = {};
 function scan(dir = "") { for (const entry of fs.readdirSync(path.join(root,dir),{withFileTypes:true})) { if (entry.name.startsWith(".")) continue; const p = dir ? dir+"/"+entry.name : entry.name; paths.add(p); if(entry.isDirectory())scan(p);else if(p.endsWith(".html")||p==="README.md"||p==="chess-cards/README.md")files[p]=fs.readFileSync(path.join(root,p),"utf8"); } }
 function verify(files,paths){
  const problems=[],fail=(p,m)=>problems.push(p+": "+m);
- const slugs=["fossor","velora","varlik-takip","borc-takip","chess-cards","kids-art"];
+ const slugs=["fossor","velora","varlik-takip","borc-takip","chess-cards","kids-art","paperarc"];
  const pages=["index.html",...slugs.flatMap(s=>["index.html","support.html","privacy.html"].map(p=>s+"/"+p))];
  const ids={};
  const get=(s,k)=>s.match(new RegExp('(?:^|\\s)'+k+'="([^"]*)"','i'))?.[1];
@@ -72,4 +72,4 @@ function verify(files,paths){
 }
 scan();
 const errors=verify(files,paths);
-if(errors.length){console.error(errors.join("\n"));process.exitCode=1;}else console.log("PASS: 19 pages, local assets and anchors, bilingual attribute pairs and product claim guards.");
+if(errors.length){console.error(errors.join("\n"));process.exitCode=1;}else console.log("PASS: 22 pages, local assets and anchors, bilingual attribute pairs and product claim guards.");
