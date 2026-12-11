@@ -57,7 +57,7 @@ Borç ve taksit planları, yaklaşan ödemeler, gelir kayıtları, kredi kartı 
 - **[Gizlilik Politikası](https://gururorkun.github.io/borc-takip/privacy.html)**
 ### Kids Art
 
-Çocuklar için reklamsız çizim, boyama ve öğrenme uygulaması (iPhone/iPad).
+Çocuklar için reklamsız çizim, boyama ve öğrenme uygulaması (iPad).
 
 - **[Tanıtım](https://gururorkun.github.io/kids-art/)**
 - **[Destek](https://gururorkun.github.io/kids-art/support.html)**
