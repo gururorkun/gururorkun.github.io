@@ -32,7 +32,7 @@ function verify(files,paths){
  const homeCSS=files["assets/home.css"]||"", productCSS=files["assets/product.css"]||"";
  if(!/\.home \.product-help\{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;column-gap:18px/.test(homeCSS)||! /\.product-footer-links\{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;column-gap:18px/.test(productCSS))fail("assets","help links must remain compact and grouped");
  const cards=[...home.matchAll(/<article class="product-card">([\s\S]*?)<\/article>/g)];
- const storeIds={"varlik-takip":"6814716446","borc-takip":"6830702159","chess-cards":"6821103331","velora":"6834114782","fossor":"6834523577"};
+ const storeIds={"varlik-takip":"6814716446","borc-takip":"6830702159","chess-cards":"6821103331","velora":"6834114782","fossor":"6834523577","kids-art":"6845559807"};
  if(cards.length!==slugs.length||home.includes("support-directory")||/<section[^>]*id="support"/.test(home))fail("index.html","duplicate directory or incorrect card count");
  for(const slug of slugs){
   const required=[slug+"/",slug+"/support.html",slug+"/privacy.html",...(storeIds[slug]?["https://apps.apple.com/app/id"+storeIds[slug]]:[])];
